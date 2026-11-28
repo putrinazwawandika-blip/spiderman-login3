@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080b13;
+    color: white;
+}
+
+/* BACKGROUND */
+.background {
+    min-height: 100vh;
+    background:
+    linear-gradient(120deg, #080b13eF, #111b2dcc, #8a101b88),
+    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #e51b35;
+    filter: blur(150px);
+    opacity: .25;
+    top: -100px;
+    left: -100px;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #1766db;
+    filter: blur(150px);
+    opacity: .2;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* NAVBAR */
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ed263f;
+}
+
+.nav-text {
+    font-size: 10px;
+    color: #a9b5c8;
+    letter-spacing: 2px;
+}
+
+/* LOGIN */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    background: rgba(12,17,29,.88);
+    border: 1px solid #ffffff18;
+    border-radius: 25px;
+    padding: 35px 28px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 70px #0008;
+    animation: fadeIn .7s ease;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    background: #ffffff08;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close-btn:hover {
+    background: #e5223c;
+    transform: rotate(90deg);
+}
+
+/* SPIDER */
+.spider-icon {
+    font-size: 55px;
+    text-align: center;
+    margin: 10px 0;
+    filter: drop-shadow(0 0 12px #e5223c);
+}
+
+.login-box h1 {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+.login-box h1 span {
+    color: #ed263f;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9eabc0;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+/* INPUT */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    font-size: 12px;
+    color: #d0d8e5;
+}
+
+.input-group input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: 1px solid #344055;
+    border-radius: 10px;
+    outline: none;
+    background: #0b111d;
+    color: white;
+}
+
+.input-group input:focus {
+    border-color: #e5223c;
+    box-shadow: 0 0 10px #e5223c33;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #b80f27, #ed263f);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px #ed263f55;
+}
+
+.footer {
+    text-align: center;
+    color: #78869c;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+.footer span {
+    color: #ed263f;
+}
+
+/* CLOSED SCREEN */
+.closed-screen {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.closed-box {
+    background: #101725dd;
+    border: 1px solid #ffffff18;
+    border-radius: 22px;
+    padding: 35px 25px;
+    max-width: 360px;
+    width: 100%;
+    backdrop-filter: blur(15px);
+}
+
+.closed-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 12px;
+}
+
+.closed-box p {
+    color: #aab6c8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.open-btn {
+    padding: 13px 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+    border: none;
+    background: #e5223c;
+    color: white;
+    cursor: pointer;
+}
+
+/* WELCOME */
+.welcome {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    padding: 25px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.welcome .spider-icon {
+    font-size: 90px;
+}
+
+.welcome h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 7vw, 58px);
+    margin: 20px 0;
+}
+
+.welcome h1 span {
+    color: #ed263f;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #bac6d7;
+    line-height: 1.8;
+}
+
+.back-btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background: transparent;
+    border: 1px solid #ed263f;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #ed263f;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:400px) {
+    .login-box {
+        padding: 30px 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="mainBackground">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">SPIDER<span>MAN.</span></div>
+        <div class="nav-text">NEW YORK CITY</div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-wrapper" id="loginPage">
+
+        <div class="login-box">
+
+            <!-- CLOSE BUTTON -->
+            <button class="close-btn" onclick="closeLogin()">×</button>
+
+            <div class="spider-icon">🕷️</div>
+
+            <h1>SPIDER<span>MAN</span></h1>
+
+            <div class="subtitle">
+                WELCOME TO THE SPIDER-VERSE
+            </div>
+
+            <form onsubmit="login(event)">
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    ENTER THE VERSE ↗
+                </button>
+
+            </form>
+
+            <div class="footer">
+                With great power comes great <span>responsibility.</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CLOSE SCREEN -->
+    <div class="closed-screen" id="closedPage">
+        <div class="closed-box">
+            <div class="spider-icon">🕸️</div>
+            <h2>ACCESS CLOSED</h2>
+            <p>
+                Kamu telah keluar dari halaman Spider-Verse.
+                Masuk kembali jika ingin melanjutkan.
+            </p>
+
+            <button class="open-btn" onclick="openLogin()">
+                OPEN LOGIN
+            </button>
+        </div>
+    </div>
+
+    <!-- WELCOME -->
+    <div class="welcome" id="welcomePage">
+
+        <div class="spider-icon">🕷️</div>
+
+        <p>WELCOME TO YOUR UNIVERSE</p>
+
+        <h1>HELLO, <span id="userDisplay">HERO</span></h1>
+
+        <p>
+            Every hero has a story.<br>
+            This is where yours begins.
+        </p>
+
+        <button class="back-btn" onclick="backToLogin()">
+            ← BACK TO LOGIN
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+
+    document.getElementById("userDisplay").textContent =
+        username.toUpperCase();
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("closedPage").style.display = "none";
+    document.getElementById("welcomePage").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("welcomePage").style.display = "none";
+    document.getElementById("closedPage").style.display = "flex";
+}
+
+function openLogin() {
+    document.getElementById("closedPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}
+
+function backToLogin() {
+    document.getElementById("welcomePage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
