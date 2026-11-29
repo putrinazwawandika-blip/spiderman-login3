@@ -1,43 +1,398 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Verse</title>
 
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500&display=swap');
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: #080b14;
+}
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+.screen {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, #080a13dd, #111827cc, #090b13ee),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=80');
+    background-position: center;
+    background-size: cover;
+}
 
-jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+/* BACKGROUND GLOW */
+.screen::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #e60032;
+    filter: blur(140px);
+    opacity: .3;
+    top: 10%;
+    left: -100px;
+}
+
+.screen::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #1475ff;
+    filter: blur(150px);
+    opacity: .2;
+    right: -100px;
+    bottom: 5%;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ff2347;
+}
+
+.city {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #aab4c7;
+}
+
+/* MAIN */
+.container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 20px 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(12, 19, 34, .92);
+    border: 1px solid #ffffff15;
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 35px 27px;
+    box-shadow: 0 25px 70px #0007;
+    position: relative;
+    animation: show .7s ease;
+}
+
+/* CLOSE */
+.close {
+    position: absolute;
+    right: 17px;
+    top: 17px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #ffffff25;
+    color: white;
+    background: #ffffff08;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close:hover {
+    background: #e91c3c;
+    transform: rotate(90deg);
+}
+
+/* ICON */
+.icon {
+    text-align: center;
+    font-size: 65px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px #e91c3c);
+}
+
+h1 {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+h1 span {
+    color: #ff2347;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9ba9bd;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+.input-box {
+    margin-bottom: 18px;
+}
+
+.input-box label {
+    display: block;
+    font-size: 12px;
+    color: #d5dbea;
+    margin-bottom: 8px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 14px;
+    background: #090f1b;
+    border: 1px solid #303d52;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.input-box input:focus {
+    border-color: #ff2347;
+    box-shadow: 0 0 12px #ff234730;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #c90028, #ff2347);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px #ff234750;
+}
+
+.footer {
+    text-align: center;
+    color: #78869a;
+    font-size: 10px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.footer span {
+    color: #ff2347;
+}
+
+/* WELCOME */
+#welcome {
+    display: none;
+}
+
+.welcome-card {
+    text-align: center;
+}
+
+.welcome-card .icon {
+    font-size: 85px;
+}
+
+.welcome-card h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #aab5c8;
+}
+
+.welcome-card h1 {
+    margin: 20px 0;
+    font-size: clamp(25px, 7vw, 40px);
+    word-break: break-word;
+}
+
+.welcome-card p {
+    color: #b5c0d0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.back-btn {
+    padding: 13px 25px;
+    margin-top: 30px;
+    background: transparent;
+    border: 1px solid #ff2347;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #e91c3c;
+}
+
+/* ANIMATION */
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen">
+
+    <div class="navbar">
+        <div class="logo">SPIDER<span>MAN.</span></div>
+        <div class="city">NEW YORK CITY</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="container" id="login">
+
+        <div class="card">
+
+            <button class="close" onclick="exitPage()" title="Close">×</button>
+
+            <div class="icon">🕸️</div>
+
+            <h1>SPIDER<span>VERSE</span></h1>
+
+            <div class="subtitle">ENTER YOUR UNIVERSE</div>
+
+            <form onsubmit="login(event)">
+
+                <div class="input-box">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Your name..."
+                        required>
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Your password..."
+                        required>
+                </div>
+
+                <button class="login-btn" type="submit">
+                    ENTER THE VERSE ↗
+                </button>
+
+            </form>
+
+            <div class="footer">
+                With great power comes great<br>
+                <span>responsibility.</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WELCOME -->
+    <div class="container" id="welcome">
+
+        <div class="card welcome-card">
+
+            <button class="close" onclick="exitPage()">×</button>
+
+            <div class="icon">🕷️</div>
+
+            <h2>WELCOME TO THE SPIDER-VERSE</h2>
+
+            <h1>HELLO, <span id="name"></span></h1>
+
+            <p>
+                Every hero has a story.<br>
+                Every story begins somewhere.<br>
+                This is your universe.
+            </p>
+
+            <button class="back-btn" onclick="backToLogin()">
+                ← BACK TO LOGIN
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+
+    document.getElementById("name").textContent =
+        username.toUpperCase();
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("welcome").style.display = "flex";
+}
+
+function backToLogin() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("login").style.display = "flex";
+}
+
+function exitPage() {
+    // Kembali ke halaman sebelumnya jika ada
+    if (history.length > 1) {
+        history.back();
+    } else {
+        // Jika tidak ada halaman sebelumnya,
+        // tampilkan halaman kosong
+        document.body.innerHTML = "";
+        document.body.style.background = "#080b14";
+    }
+}
+</script>
+
+</body>
+</html>
